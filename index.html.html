@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Procesos Contables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .logo h1 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .menu-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+            color: #333;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .menu-item:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+        
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .menu-item span {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+        
+        .content-card.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-card h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .content-card h3 {
+            color: #764ba2;
+            font-size: 22px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .content-card p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .content-card ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .content-card li {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #e8eaf6;
+            border-left: 4px solid #667eea;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .step-box {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .accordion {
+            margin: 15px 0;
+        }
+        
+        .accordion-item {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background: #e9ecef;
+        }
+        
+        .accordion-header.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .accordion-content.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h1>📊 Manual Contable</h1>
+                <p>Procesos y Procedimientos</p>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar en el manual...">
+            </div>
+            
+            <nav id="menu">
+                <div class="menu-item active" data-section="intro">
+                    <span>🏢</span> Introducción
+                </div>
+                <div class="menu-item" data-section="perfil">
+                    <span>👤</span> Perfil de Puesto
+                </div>
+                <div class="menu-item" data-section="documentos">
+                    <span>📄</span> Solicitud de Documentos
+                </div>
+                <div class="menu-item" data-section="registro">
+                    <span>✏️</span> Registro Contable
+                </div>
+                <div class="menu-item" data-section="cierre">
+                    <span>📅</span> Cierre Mensual
+                </div>
+                <div class="menu-item" data-section="almacenamiento">
+                    <span>💾</span> Almacenamiento de Datos
+                </div>
+                <div class="menu-item" data-section="faq">
+                    <span>❓</span> Preguntas Frecuentes
+                </div>
+            </nav>
+        </div>
+        
+        <div class="content">
+            <!-- Sección 1: Introducción -->
+            <div class="content-card active" id="intro">
+                <h2>Introducción de la Empresa y Objetivo del Manual</h2>
+                
+                <h3>Sobre Nuestra Empresa</h3>
+                <p>Bienvenido al manual de procesos contables de nuestra organización. Este documento ha sido diseñado para estandarizar y optimizar todas las operaciones contables que realizamos día a día.</p>
+                
+                <div class="info-box">
+                    <strong>📌 Nota Importante:</strong> Este manual es una herramienta viva que se actualiza constantemente. Asegúrate de consultar siempre la última versión.
+                </div>
+                
+                <h3>Objetivo del Manual</h3>
+                <p>El presente manual tiene como objetivos principales:</p>
+                <ul>
+                    <li>Establecer procedimientos claros y estandarizados para todas las operaciones contables</li>
+                    <li>Facilitar la capacitación de nuevo personal en el área contable</li>
+                    <li>Garantizar el cumplimiento de las normativas fiscales y contables vigentes</li>
+                    <li>Optimizar los tiempos de ejecución de los procesos</li>
+                    <li>Minimizar errores mediante la documentación de buenas prácticas</li>
+                </ul>
+                
+                <h3>Alcance</h3>
+                <p>Este manual aplica a todo el personal del departamento de contabilidad y áreas relacionadas que participen en procesos contables, financieros y de control interno.</p>
+                
+                <div class="warning-box">
+                    <strong>⚠️ Responsabilidad:</strong> Todos los usuarios de este manual son responsables de cumplir con los procedimientos aquí establecidos.
+                </div>
+            </div>
+            
+            <!-- Sección 2: Perfil de Puesto -->
+            <div class="content-card" id="perfil">
+                <h2>Perfil de Puesto</h2>
+                
+                <h3>Contador General</h3>
+                
+                <div class="step-box">
+                    <h4><strong>Requisitos Académicos:</strong></h4>
+                    <ul>
+                        <li>Licenciatura en Contabilidad, Finanzas o afín</li>
+                        <li>Cédula profesional (deseable)</li>
+                        <li>Certificaciones adicionales (deseable)</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <h4><strong>Experiencia Requerida:</strong></h4>
+                    <ul>
+                        <li>Mínimo 2 años en posiciones similares</li>
+                        <li>Conocimiento de normativas fiscales mexicanas</li>
+                        <li>Experiencia en software contable</li>
+                    </ul>
+                </div>
+                
+                <h3>Competencias Técnicas</h3>
+                <ul>
+                    <li>Dominio de principios contables y NIIF</li>
+                    <li>Conocimiento de legislación fiscal (ISR, IVA, IMSS)</li>
+                    <li>Manejo de sistemas ERP (SAP, CONTPAQi, etc.)</li>
+                    <li>Excel avanzado</li>
+                    <li>Elaboración de estados financieros</li>
+                </ul>
+                
+                <h3>Competencias Blandas</h3>
+                <ul>
+                    <li>Atención al detalle y precisión</li>
+                    <li>Organización y gestión del tiempo</li>
+                    <li>Trabajo en equipo</li>
+                    <li>Comunicación efectiva</li>
+                    <li>Capacidad analítica</li>
+                </ul>
+                
+                <div class="info-box">
+                    <strong>💡 Desarrollo Profesional:</strong> La empresa promueve la capacitación continua y el desarrollo de habilidades mediante cursos y certificaciones.
+                </div>
+            </div>
+            
+            <!-- Sección 3: Solicitud de Documentos -->
+            <div class="content-card" id="documentos">
+                <h2>Solicitud de Documentos a Clientes</h2>
+                
+                <h3>Documentos Básicos Requeridos</h3>
+                
+                <div class="step-box">
+                    <p><span class="step-number">1</span> <strong>Facturas de Ingresos</strong></p>
+                    <ul>
+                        <li>Todas las facturas emitidas en el periodo</li>
+                        <li>Archivos XML y PDF</li>
+                        <li>Complementos de pago asociados</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">2</span> <strong>Facturas de Gastos</strong></p>
+                    <ul>
+                        <li>Facturas de proveedores</li>
+                        <li>Comprobantes de gastos deducibles</li>
+                        <li>Formato XML y PDF</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">3</span> <strong>Estados de Cuenta Bancarios</strong></p>
+                    <ul>
+                        <li>Todos los movimientos del mes</li>
+                        <li>Formato PDF o Excel</li>
+                        <li>Incluir todas las cuentas operativas</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">4</span> <strong>Documentación de Nómina</strong></p>
+                    <ul>
+                        <li>Recibos de nómina timbrados</li>
+                        <li>Comprobantes de pago IMSS</li>
+                        <li>Archivos de dispersión</li>
+                    </ul>
+                </div>
+                
+                <h3>Procedimiento de Solicitud</h3>
+                <p>La solicitud de documentos debe realizarse siguiendo estos pasos:</p>
+                
+                <ol>
+                    <li><strong>Envío de recordatorio:</strong> Enviar correo electrónico al cliente 5 días antes del cierre del mes</li>
+                    <li><strong>Fecha límite:</strong> Establecer fecha límite de entrega (día 5 del mes siguiente)</li>
+                    <li><strong>Verificación:</strong> Revisar que los documentos estén completos al recibirlos</li>
+                    <li><strong>Seguimiento:</strong> En caso de documentos faltantes, notificar inmediatamente</li>
+                </ol>
+                
+                <div class="warning-box">
+                    <strong>⚠️ Importante:</strong> Los documentos incompletos o incorrectos deben ser devueltos inmediatamente para su corrección.
+                </div>
+            </div>
+            
+            <!-- Sección 4: Registro Contable -->
+            <div class="content-card" id="registro">
+                <h2>Registro Contable</h2>
+                
+                <h3>Proceso de Registro</h3>
+                
+                <div class="step-box">
+                    <p><span class="step-number">1</span> <strong>Clasificación de Documentos</strong></p>
+                    <p>Organizar toda la documentación recibida por tipo: ingresos, egresos, nómina, bancos.</p>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">2</span> <strong>Validación de Información</strong></p>
+                    <p>Verificar que los documentos cumplan con requisitos fiscales y estén correctamente emitidos.</p>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">3</span> <strong>Captura en Sistema</strong></p>
+                    <p>Registrar las operaciones en el sistema contable utilizando las cuentas correspondientes.</p>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">4</span> <strong>Conciliación Bancaria</strong></p>
+                    <p>Conciliar los movimientos bancarios con los registros contables.</p>
+                </div>
+                
+                <h3>Cuentas Principales</h3>
+                <p>Las cuentas más utilizadas en el registro diario incluyen:</p>
+                
+                <ul>
+                    <li><strong>Activos:</strong> Bancos, Clientes, Inventarios, Activo Fijo</li>
+                    <li><strong>Pasivos:</strong> Proveedores, Acreedores, Impuestos por Pagar</li>
+                    <li><strong>Capital:</strong> Capital Social, Resultado del Ejercicio</li>
+                    <li><strong>Ingresos:</strong> Ventas, Otros Ingresos</li>
+                    <li><strong>Egresos:</strong> Costo de Ventas, Gastos de Operación</li>
+                </ul>
+                
+                <div class="info-box">
+                    <strong>💡 Buena Práctica:</strong> Siempre incluir una descripción clara en cada póliza que permita identificar fácilmente la operación registrada.
+                </div>
+                
+                <h3>Control de Calidad</h3>
+                <p>Antes de finalizar el registro, verificar:</p>
+                <ul>
+                    <li>Que las pólizas estén cuadradas (cargos = abonos)</li>
+                    <li>Que las cuentas utilizadas sean las correctas</li>
+                    <li>Que la documentación soporte esté completa</li>
+                    <li>Que no existan registros duplicados</li>
+                </ul>
+            </div>
+            
+            <!-- Sección 5: Cierre Mensual -->
+            <div class="content-card" id="cierre">
+                <h2>Cierre Mensual</h2>
+                
+                <h3>Calendario de Cierre</h3>
+                
+                <div class="step-box">
+                    <p><span class="step-number">1</span> <strong>Día 1-5:</strong> Recepción de documentos</p>
+                    <p>Recibir y organizar toda la documentación del mes anterior.</p>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">2</span> <strong>Día 6-10:</strong> Registro de operaciones</p>
+                    <p>Capturar todas las pólizas y realizar conciliaciones bancarias.</p>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">3</span> <strong>Día 11-13:</strong> Ajustes y depreciaciones</p>
+                    <p>Registrar ajustes contables, depreciaciones y provisiones.</p>
+                </div>
+                
+                <div class="step-box">
+                    <p><span class="step-number">4</span> <strong>Día 14-15:</strong> Revisión y cierre</p>
+                    <p>Revisar estados financieros y cerrar el periodo contable.</p>
+                </div>
+                
+                <h3>Actividades de Cierre</h3>
+                
+                <div class="warning-box">
+                    <strong>⚠️ Checklist de Cierre Mensual:</strong>
+                </div>
+                
+                <ul>
+                    <li>☐ Conciliación de todas las cuentas bancarias</li>
+                    <li>☐ Revisión de saldos de clientes y proveedores</li>
+                    <li>☐ Cálculo y registro de depreciaciones</li>
+                    <li>☐ Provisión de impuestos (ISR, IVA)</li>
+                    <li>☐ Revisión de inventarios (si aplica)</li>
+                    <li>☐ Generación de estados financieros</li>
+                    <li>☐ Revisión de indicadores financieros</li>
+                    <li>☐ Presentación de declaraciones fiscales</li>
+                </ul>
+                
+                <h3>Documentos a Generar</h3>
+                <ul>
+                    <li>Estado de Situación Financiera (Balance General)</li>
+                    <li>Estado de Resultados</li>
+                    <li>Balanza de Comprobación</li>
+                    <li>Auxiliares de Cuentas</li>
+                    <li>Reporte de IVA</li>
+                    <li>Análisis de Antigüedad de Saldos</li>
+                </ul>
+                
+                <div class="info-box">
+                    <strong>💡 Recordatorio:</strong> Los estados financieros deben ser enviados al cliente antes del día 17 de cada mes.
+                </div>
+            </div>
+            
+            <!-- Sección 6: Almacenamiento -->
+            <div class="content-card" id="almacenamiento">
+                <h2>Almacenamiento de Datos</h2>
+                
+                <h3>Organización de Archivos Digitales</h3>
+                
+                <p>Todos los documentos deben almacenarse de forma organizada siguiendo esta estructura:</p>
+                
+                <div class="step-box">
+                    <strong>📁 Estructura de Carpetas:</strong>
+                    <pre style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 10px;">
+📂 Cliente_Nombre
+  └── 📂 2025
+      └── 📂 Enero
+          ├── 📂 01_Facturas_Ingresos
+          ├── 📂 02_Facturas_Gastos
+          ├── 📂 03_Estados_Cuenta
+          ├── 📂 04_Nomina
+          └── 📂 05_Estados_Financieros
+                    </pre>
+                </div>
+                
+                <h3>Nomenclatura de Archivos</h3>
+                <p>Los archivos deben nombrarse de manera consistente:</p>
+                <ul>
+                    <li><strong>Facturas:</strong> FI_NumFactura_Proveedor_Fecha.pdf</li>
+                    <li><strong>Estados de Cuenta:</strong> EDO_Banco_AAAA_MM.pdf</li>
+                    <li><strong>Estados Financieros:</strong> EF_Cliente_AAAA_MM.pdf</li>
+                    <li><strong>Pólizas:</strong> POL_Tipo_Numero_AAAA_MM.pdf</li>
+                </ul>
+                
+                <h3>Respaldo y Seguridad</h3>
+                
+                <div class="warning-box">
+                    <strong>⚠️ Política de Respaldos:</strong>
+                    <ul>
+                        <li>Respaldo diario automático en servidor</li>
+                        <li>Respaldo semanal en nube (Drive/Dropbox)</li>
+                        <li>Respaldo mensual en disco duro externo</li>
+                    </ul>
+                </div>
+                
+                <h3>Retención de Documentos</h3>
+                <p>Los documentos deben conservarse según la legislación vigente:</p>
+                <ul>
+                    <li><strong>Registros contables:</strong> 5 años mínimo</li>
+                    <li><strong>Comprobantes fiscales:</strong> 5 años</li>
+                    <li><strong>Documentos laborales:</strong> 5 años</li>
+                    <li><strong>Estados financieros:</strong> Permanente</li>
+                </ul>
+                
+                <div class="info-box">
+                    <strong>💡 Acceso y Confidencialidad:</strong> Solo el personal autorizado debe tener acceso a la información contable. Mantener la confidencialidad es responsabilidad de todos.
+                </div>
+            </div>
+            
+            <!-- Sección 7: FAQ -->
+            <div class="content-card" id="faq">
+                <h2>Preguntas Más Comunes</h2>
+                
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            ¿Qué hago si el cliente no entrega los documentos a tiempo?
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Debes seguir estos pasos:</p>
+                            <ol>
+                                <li>Enviar un primer recordatorio por correo electrónico</li>
+                                <li>Si no hay respuesta, hacer seguimiento telefónico</li>
+                                <li>Notificar al supervisor si el retraso supera los 3 días</li>
+                                <li>Documentar todas las comunicaciones realizadas</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            ¿Cómo registro una factura con descuento?
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>El descuento debe registrarse en una cuenta específica de descuentos sobre ventas o compras, según corresponda. El registro debe incluir el monto bruto, el descuento aplicado y el monto neto. Asegúrate de que la factura XML refleje correctamente este descuento.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            ¿Qué hago si encuentro un error en una póliza ya cerrada?
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Si el error es del mes actual, realiza una póliza de ajuste. Si es de un mes anterior ya cerrado, registra una póliza de corrección en el mes actual y documenta el motivo del ajuste. Siempre notifica al supervisor sobre correcciones a meses cerrados.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            ¿Con qué frecuencia debo hacer las conciliaciones bancarias?
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Las conciliaciones bancarias deben realizarse mensualmente, pero se recomienda hacerlas semanalmente para detectar discrepancias de manera oportuna. Esto facilita el cierre mensual y reduce errores.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            ¿Qué documentos son deducibles fiscalmente?
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Son deducibles los gastos estrictamente indispensables para el negocio que cumplan con:</p>
+                            <ul>
+                                <li>Factura electrónica (CFDI) con todos los requisitos fiscales</li>
+                                <li>Pago mediante transferencia, cheque o tarjeta (para montos mayores a $2,000)</li>
+                                <li>Que correspondan a actividades de la empresa</li>
+                                <li>Que estén registrados contablemente</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            ¿Cómo archivo los XML de facturas?
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Los archivos XML deben guardarse junto con su PDF correspondiente, en la carpeta del mes correspondiente. Usa un nombre descriptivo que incluya número de factura, proveedor y fecha. Mantén una copia de respaldo en la nube.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            ¿Cuándo debo presentar las declaraciones fiscales?
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Las declaraciones mensuales (IVA, retenciones) deben presentarse a más tardar el día 17 del mes siguiente. Las declaraciones anuales se presentan en marzo y abril según el tipo de contribuyente. Siempre verifica el calendario fiscal actualizado del SAT.</p>
+                        </div>
+                    </div>
